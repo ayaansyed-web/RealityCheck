@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealityCheck — Think Before Sharing</title>
+  <meta
+    name="description"
+    content="A minimal learning activity about online misinformation, to help users think before sharing."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600..800;1,9..144,600..800&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="progress-rail" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="wordmark">RealityCheck</div>
+      <div class="counter" id="headerCounter" aria-live="polite">0 CHECKED</div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="challenge-section" aria-labelledby="heroHeading">
+        <h1 class="challenge-statement" id="heroHeading">
+          Think before you share.
+        </h1>
+        <p class="hero-subtitle">
+          Enter any headline, message, or claim—decide if it is Fact or Misleading, then see what stands out and why.
+        </p>
+
+        <ol class="feature-steps" aria-label="How it works">
+          <li class="feature-step is-active" id="stepShow">
+            <span class="step-num">01</span>
+            <span class="step-label">Enter a claim</span>
+          </li>
+          <li class="feature-step" id="stepChoose">
+            <span class="step-num">02</span>
+            <span class="step-label">Choose Fact or Misleading</span>
+          </li>
+          <li class="feature-step" id="stepFeedback">
+            <span class="step-num">03</span>
+            <span class="step-label">Review the verdict &amp; why</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Section 2: Interactive Learning Activity (Must-Have Features) -->
+      <section class="activity-section" aria-label="Interactive claim checker">
+        <article class="claim-card" id="claimCard">
+          <div class="card-meta">
+            <span class="claim-index">Claim Check</span>
+            <button type="button" class="text-action" id="loadExampleBtn">
+              Load example &rarr;
+            </button>
+          </div>
+
+          <div class="input-block">
+            <label for="claimInput" class="sr-only">
+              Enter the claim, headline, or message you want to check
+            </label>
+            <textarea
+              id="claimInput"
+              class="claim-textarea"
+              rows="3"
+              maxlength="600"
+              placeholder="Paste or type any claim, headline, or forwarded message…"
+            ></textarea>
+
+            <div class="source-row">
+              <label for="sourceInput" class="source-label">Source (optional)</label>
+              <input
+                type="text"
+                id="sourceInput"
+                class="source-input"
+                maxlength="200"
+                placeholder="e.g., WHO, NASA, news link, or WhatsApp forward"
+              />
+            </div>
+
+            <div class="input-helper-row">
+              <p class="error-msg" id="errorMsg" role="alert" hidden>
+                Enter a claim above, or click &ldquo;Load example&rdquo;.
+              </p>
+              <span class="char-count" id="charCount">0 / 600</span>
+            </div>
+          </div>
+
+          <p class="prompt-label">What is your call?</p>
+
+          <div class="choice-group" role="group" aria-label="Classify this claim">
+            <button
+              type="button"
+              class="choice-btn"
+              id="btnFact"
+              data-choice="Fact"
+            >
+              <span class="choice-label">Fact</span>
+              <span class="choice-hint" aria-hidden="true">Reliable &amp; verifiable</span>
+            </button>
+            <button
+              type="button"
+              class="choice-btn"
+              id="btnMisleading"
+              data-choice="Misleading"
+            >
+              <span class="choice-label">Misleading</span>
+              <span class="choice-hint" aria-hidden="true">Doubtful or unverified</span>
+            </button>
+          </div>
+
+          <!-- Feedback Panel (Right/Wrong & Why) -->
+          <div
+            class="feedback-panel"
+            id="feedbackPanel"
+            role="status"
+            aria-live="polite"
+            hidden
+          >
+            <div class="feedback-header">
+              <span class="verdict-badge" id="verdictBadge"></span>
+              <span class="actual-label" id="actualLabel"></span>
+            </div>
+
+            <div class="inspected-block">
+              <p class="why-heading">Inspected Claim</p>
+              <p class="inspected-claim" id="inspectedClaim"></p>
+            </div>
+
+            <div class="why-block">
+              <p class="why-heading">Why</p>
+              <p class="why-text" id="whyText"></p>
+              <ul class="signal-list" id="signalList" aria-label="Signals detected"></ul>
+            </div>
+
+            <p class="honesty-note" id="honestyNote"></p>
+
+            <div class="feedback-footer">
+              <p class="pause-tip" id="pauseTip"></p>
+              <div class="footer-actions">
+                <button type="button" class="secondary-btn" id="editClaimBtn">
+                  Edit
+                </button>
+                <button type="button" class="next-btn" id="newCheckBtn">
+                  <span>New Check</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Minimal History of Checked Claims -->
+        <section class="history-section" id="historySection" hidden aria-label="Checked claims history">
+          <div class="history-header">
+            <p class="eyebrow history-eyebrow">Recent Checks</p>
+            <span class="history-score" id="historyScore"></span>
+          </div>
+          <ul class="review-list" id="reviewList"></ul>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Pause. Verify. Then share.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
